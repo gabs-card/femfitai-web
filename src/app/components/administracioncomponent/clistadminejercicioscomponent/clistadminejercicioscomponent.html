@@ -46,7 +46,7 @@
   <section class="tres-columnas" aria-label="Ejercicios del catálogo">
     @for (ejercicio of ejercicios; track ejercicio.idEjercicio) {
       <article class="tarjeta tarjeta-ejercicio">
-        <app-fotoejerciciocomponent [imagenUrl]="ejercicio.imagenUrl" [nombre]="ejercicio.nombre"
+        <app-fotoejerciciocomponent [idEjercicio]="ejercicio.idEjercicio" [imagenUrl]="ejercicio.imagenUrl" [nombre]="ejercicio.nombre"
           [autor]="ejercicio.imagenAutor" [licencia]="ejercicio.imagenLicencia"
           [licenciaUrl]="ejercicio.imagenLicenciaUrl" />
         <div class="contenido-ejercicio">
@@ -99,3 +99,4 @@
     </nav>
   }
 </main>
+
