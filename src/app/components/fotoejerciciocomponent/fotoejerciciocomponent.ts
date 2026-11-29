@@ -36,6 +36,10 @@ export class Fotoejerciciocomponent implements OnChanges {
         'abdominales con mancuerna': 'imagenes/ejercicios/abdominales-mancuerna.jpg',
         'abducción de cadera en decúbito lateral': 'imagenes/ejercicios/abduccion-lateral.jpg',
         'almeja con banda': 'imagenes/ejercicios/almeja-banda.jpg',
+        'sentadillas': 'imagenes/ejercicios/sentadillas.jpg',
+        'sentadilla lenta': 'imagenes/ejercicios/sentadillas.jpg',
+        'plancha frontal': 'imagenes/ejercicios/plancha-frontal.jpg',
+        'zancada con el peso corporal': 'imagenes/ejercicios/zancada-corporal.jpg',
       };
       return imagenesLocales[this.nombre.trim().toLowerCase()] ?? '';
     }
