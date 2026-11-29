@@ -21,8 +21,24 @@ export class Fotoejerciciocomponent implements OnChanges {
   }
   cerrar(): void { this.detalle?.nativeElement.close(); }
 
-  get fuente(): string { return urlImagenSegura(this.imagenUrl); }
+  get fuente(): string {
+    const imagen = urlImagenSegura(this.imagenUrl);
+    if (imagen) return imagen;
+    if (!this.imagenUrl?.trim()) {
+      const imagenesLocales: Record<string, string> = {
+        '2 handed kettlebell swing': 'imagenes/ejercicios/kettlebell-swing.jpg',
+        '45° lateral raises': 'imagenes/ejercicios/elevaciones-45.jpg',
+        'abdominales en bicicleta': 'imagenes/ejercicios/abdominales-bicicleta.jpg',
+        '90/90 breathing': 'imagenes/ejercicios/respiracion-90-90.jpg',
+        'alternate back lunges': 'imagenes/ejercicios/zancada-atras.jpg',
+        'almeja (clamshell)': 'imagenes/ejercicios/almeja.jpg',
+      };
+      return imagenesLocales[this.nombre.trim().toLowerCase()] ?? '';
+    }
+    return '';
+  }
   get enlaceLicencia(): string { return urlImagenSegura(this.licenciaUrl); }
 
   ngOnChanges(): void { this.imagenFallida = false; }
 }
+
