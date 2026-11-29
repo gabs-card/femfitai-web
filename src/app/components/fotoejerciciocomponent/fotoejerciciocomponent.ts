@@ -10,6 +10,7 @@ import { urlImagenSegura } from '../../utils/imagenes';
 export class Fotoejerciciocomponent implements OnChanges {
   @Input() imagenUrl: string | null | undefined = null;
   @Input() nombre = '';
+  @Input() idEjercicio: number | null | undefined = null;
   @Input() autor: string | null | undefined = null;
   @Input() licencia: string | null | undefined = null;
   @Input() licenciaUrl: string | null | undefined = null;
@@ -25,26 +26,31 @@ export class Fotoejerciciocomponent implements OnChanges {
     const imagen = urlImagenSegura(this.imagenUrl);
     if (imagen) return imagen;
     if (!this.imagenUrl?.trim()) {
-      const imagenesLocales: Record<string, string> = {
-        '2 handed kettlebell swing': 'imagenes/ejercicios/kettlebell-swing.jpg',
-        '45° lateral raises': 'imagenes/ejercicios/elevaciones-45.jpg',
-        'abdominales en bicicleta': 'imagenes/ejercicios/abdominales-bicicleta.jpg',
-        '90/90 breathing': 'imagenes/ejercicios/respiracion-90-90.jpg',
-        'alternate back lunges': 'imagenes/ejercicios/zancada-atras.jpg',
-        'almeja (clamshell)': 'imagenes/ejercicios/almeja.jpg',
-        'abdominales': 'imagenes/ejercicios/abdominales.jpg',
-        'abdominales con mancuerna': 'imagenes/ejercicios/abdominales-mancuerna.jpg',
-        'abducción de cadera en decúbito lateral': 'imagenes/ejercicios/abduccion-lateral.jpg',
-        'almeja con banda': 'imagenes/ejercicios/almeja-banda.jpg',
-        'sentadillas': 'imagenes/ejercicios/sentadillas.jpg',
-        'sentadilla lenta': 'imagenes/ejercicios/sentadillas.jpg',
-        'plancha frontal': 'imagenes/ejercicios/plancha-frontal.jpg',
-        'zancada con el peso corporal': 'imagenes/ejercicios/zancada-corporal.jpg',
-        'abdominales en bola de estabilidad': 'imagenes/ejercicios/abdominales-bola.jpg',
-        'aperturas con mancuernas declinadas': 'imagenes/ejercicios/aperturas-declinadas.jpg',
-        'zancadas con mancuernas': 'imagenes/ejercicios/zancadas-mancuernas.jpg',
+      const imagenesLocales: Record<number, string> = {
+        1: 'imagenes/ejercicios/kettlebell-swing.jpg',
+        683: 'imagenes/ejercicios/elevaciones-45.jpg',
+        468: 'imagenes/ejercicios/abdominales-bicicleta.jpg',
+        850: 'imagenes/ejercicios/respiracion-90-90.jpg',
+        324: 'imagenes/ejercicios/zancada-atras.jpg',
+        704: 'imagenes/ejercicios/almeja.jpg',
+        180: 'imagenes/ejercicios/abdominales.jpg',
+        470: 'imagenes/ejercicios/abdominales-mancuerna.jpg',
+        358: 'imagenes/ejercicios/abduccion-lateral.jpg',
+        721: 'imagenes/ejercicios/almeja-banda.jpg',
+        187: 'imagenes/ejercicios/sentadillas.jpg',
+        802: 'imagenes/ejercicios/sentadillas.jpg',
+        423: 'imagenes/ejercicios/plancha-frontal.jpg',
+        428: 'imagenes/ejercicios/zancada-corporal.jpg',
+        40: 'imagenes/ejercicios/abdominales-bola.jpg',
+        67: 'imagenes/ejercicios/aperturas-declinadas.jpg',
+        59: 'imagenes/ejercicios/zancadas-mancuernas.jpg',
+        466: 'imagenes/ejercicios/plancha-pierna.jpg',
+        685: 'imagenes/ejercicios/plancha-brazo.jpg',
+        464: 'imagenes/ejercicios/sentadilla-pared.jpg',
+        197: 'imagenes/ejercicios/sentadilla-sumo.jpg',
+        7: 'imagenes/ejercicios/zancada-barra.jpg',
       };
-      return imagenesLocales[this.nombre.trim().toLowerCase()] ?? '';
+      return this.idEjercicio == null ? '' : imagenesLocales[this.idEjercicio] ?? '';
     }
     return '';
   }
