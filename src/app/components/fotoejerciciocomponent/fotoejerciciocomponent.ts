@@ -40,6 +40,9 @@ export class Fotoejerciciocomponent implements OnChanges {
         'sentadilla lenta': 'imagenes/ejercicios/sentadillas.jpg',
         'plancha frontal': 'imagenes/ejercicios/plancha-frontal.jpg',
         'zancada con el peso corporal': 'imagenes/ejercicios/zancada-corporal.jpg',
+        'abdominales en bola de estabilidad': 'imagenes/ejercicios/abdominales-bola.jpg',
+        'aperturas con mancuernas declinadas': 'imagenes/ejercicios/aperturas-declinadas.jpg',
+        'zancadas con mancuernas': 'imagenes/ejercicios/zancadas-mancuernas.jpg',
       };
       return imagenesLocales[this.nombre.trim().toLowerCase()] ?? '';
     }
