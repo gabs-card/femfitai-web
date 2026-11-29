@@ -49,6 +49,11 @@ export class Fotoejerciciocomponent implements OnChanges {
         464: 'imagenes/ejercicios/sentadilla-pared.jpg',
         197: 'imagenes/ejercicios/sentadilla-sumo.jpg',
         7: 'imagenes/ejercicios/zancada-barra.jpg',
+        370: 'imagenes/ejercicios/flexiones-rodillas.jpg',
+        257: 'imagenes/ejercicios/sentadilla-cajon.jpg',
+        280: 'imagenes/ejercicios/plancha-alta.jpg',
+        27: 'imagenes/ejercicios/sentadilla-disco.jpg',
+        784: 'imagenes/ejercicios/curl-mancuerna.jpg',
       };
       return this.idEjercicio == null ? '' : imagenesLocales[this.idEjercicio] ?? '';
     }
