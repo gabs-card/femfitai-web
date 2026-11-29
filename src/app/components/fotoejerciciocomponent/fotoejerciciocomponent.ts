@@ -32,6 +32,14 @@ export class Fotoejerciciocomponent implements OnChanges {
         '90/90 breathing': 'imagenes/ejercicios/respiracion-90-90.jpg',
         'alternate back lunges': 'imagenes/ejercicios/zancada-atras.jpg',
         'almeja (clamshell)': 'imagenes/ejercicios/almeja.jpg',
+        'abdominales': 'imagenes/ejercicios/abdominales.jpg',
+        'abdominales con mancuerna': 'imagenes/ejercicios/abdominales-mancuerna.jpg',
+        'abducción de cadera en decúbito lateral': 'imagenes/ejercicios/abduccion-lateral.jpg',
+        'almeja con banda': 'imagenes/ejercicios/almeja-banda.jpg',
+        'sentadillas': 'imagenes/ejercicios/sentadillas.jpg',
+        'sentadilla lenta': 'imagenes/ejercicios/sentadillas.jpg',
+        'plancha frontal': 'imagenes/ejercicios/plancha-frontal.jpg',
+        'zancada con el peso corporal': 'imagenes/ejercicios/zancada-corporal.jpg',
       };
       return imagenesLocales[this.nombre.trim().toLowerCase()] ?? '';
     }
